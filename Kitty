@@ -1,0 +1,30 @@
+.github/workflows/kitty-fall.yml
+
+name: Kitty Fall Auto Run
+
+on:
+  schedule:
+    - cron: '30 17 * * *'
+  workflow_dispatch:
+
+jobs:
+  auto-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+
+    steps:
+      - name: Start
+        run: |
+          echo "Kitty Fall Auto Run Started"
+          echo "Myanmar Time: 12:00 AM"
+
+      - name: Run for 1 hour
+        run: |
+          for i in $(seq 1 60); do
+            echo "Running minute $i"
+            sleep 60
+          done
+
+      - name: Stop
+        if: always()
+        run: echo "Kitty Fall Auto Run Stopped"
